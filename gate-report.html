@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowly v2 — Goldfragen Gate · Comparison Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a100e; --bg2:#0e1614; --panel:#111d1a;
+    --ink:#ece9df; --ink-soft:#94a09a; --ink-faint:#5f6b66;
+    --lime:#b6f04a; --lime-dim:#8bbf3c; --amber:#f2b75a;
+    --bronze:#d08a5a; --silver:#b9c2be; --red:#e07a6a;
+    --line:rgba(182,240,74,.13); --line-soft:rgba(236,233,223,.08); --rule:rgba(236,233,223,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg); color:var(--ink); font-family:'Hanken Grotesk',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  .grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:0 28px}
+  header{padding:80px 0 50px; border-bottom:1px solid var(--rule)}
+  .eyebrow{font-family:'Spline Sans Mono',monospace; font-size:12.5px; letter-spacing:.34em; text-transform:uppercase; color:var(--lime)}
+  .eyebrow .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--lime); margin-right:11px; vertical-align:middle; box-shadow:0 0 12px var(--lime)}
+  h1{font-family:'Newsreader',serif; font-weight:300; font-size:clamp(2.8rem,6vw,5rem); line-height:1; letter-spacing:-.02em; margin:24px 0 16px}
+  h1 em{font-style:italic; color:var(--amber)}
+  .lede{font-family:'Newsreader',serif; font-weight:300; font-style:italic; font-size:clamp(1.1rem,1.9vw,1.4rem); color:var(--ink-soft); max-width:680px; margin-top:16px}
+  .verdict{margin-top:34px; padding:24px 28px; border:1px solid rgba(182,240,74,.35); background:rgba(182,240,74,.04); border-radius:5px}
+  .verdict .v-tag{font-family:'Spline Sans Mono',monospace; font-size:11px; letter-spacing:.24em; color:var(--lime); text-transform:uppercase}
+  .verdict .v-h{font-family:'Newsreader',serif; font-weight:400; font-size:1.7rem; margin-top:6px; letter-spacing:-.01em}
+  .verdict .v-sub{color:var(--ink-soft); margin-top:8px}
+  section{padding:60px 0; border-top:1px solid var(--rule)}
+  .sec-no{font-family:'Spline Sans Mono',monospace; font-size:12px; letter-spacing:.3em; color:var(--lime-dim); text-transform:uppercase}
+  .sec-h{font-family:'Newsreader',serif; font-weight:300; font-size:clamp(1.9rem,4vw,3rem); line-height:1.05; letter-spacing:-.018em; margin:12px 0 8px}
+  .sec-h em{font-style:italic; color:var(--amber)}
+  .sec-sub{font-family:'Newsreader',serif; font-style:italic; color:var(--ink-soft); margin-bottom:32px}
+  table.cmp{width:100%; border-collapse:collapse; font-size:.92rem; margin-top:20px}
+  table.cmp th, table.cmp td{padding:11px 14px; text-align:left; border-bottom:1px solid var(--rule)}
+  table.cmp th{font-family:'Spline Sans Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); font-weight:500}
+  table.cmp .q{font-family:'Spline Sans Mono',monospace; color:var(--lime); width:50px}
+  table.cmp .num{text-align:right; font-family:'Spline Sans Mono',monospace; font-size:.85rem}
+  table.cmp .old{color:var(--ink-faint)}
+  table.cmp .new b{color:var(--lime); font-weight:600}
+  table.cmp .verdict-col{text-align:center; font-size:1.1rem; color:var(--lime)}
+  .q-card{background:linear-gradient(160deg,var(--panel),var(--bg2)); border:1px solid var(--line-soft); border-radius:6px; padding:24px 28px; margin-bottom:18px}
+  .q-card .h-row{display:flex; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap}
+  .q-card .qid{font-family:'Newsreader',serif; font-style:italic; font-weight:400; font-size:2rem; color:var(--lime); line-height:1}
+  .q-card .qt{font-family:'Newsreader',serif; font-weight:400; font-size:1.2rem}
+  .q-card .meta{margin-left:auto; font-family:'Spline Sans Mono',monospace; font-size:11px; color:var(--ink-faint)}
+  .q-card .quote{font-family:'Newsreader',serif; font-style:italic; color:var(--ink-soft); padding:10px 16px; border-left:2px solid var(--amber); margin:14px 0; font-size:.96rem}
+  .q-card .verdict-row{font-size:.88rem; color:var(--ink-soft); margin-top:10px}
+  .q-card .refs{margin-top:12px; display:flex; gap:6px; flex-wrap:wrap}
+  .chip{font-family:'Spline Sans Mono',monospace; font-size:10px; padding:3px 10px; border-radius:20px; border:1px solid var(--line-soft); color:var(--ink-soft); letter-spacing:.02em}
+  .chip.gold{color:var(--amber); border-color:rgba(242,183,90,.35)}
+  .chip.silver{color:var(--silver); border-color:rgba(185,194,190,.3)}
+  .chip.bronze{color:var(--bronze); border-color:rgba(208,138,90,.35)}
+  .chip.pr{color:var(--lime); border-color:rgba(182,240,74,.28)}
+  .chip.rev{color:var(--silver); border-color:rgba(185,194,190,.3)}
+  .chip.acc{color:#7fd3c4; border-color:rgba(127,211,196,.3)}
+  .ok{color:var(--lime); font-weight:500}
+  .caveats{background:rgba(242,183,90,.05); border:1px solid rgba(242,183,90,.25); border-radius:5px; padding:20px 24px; margin-top:18px}
+  .caveats h4{font-family:'Spline Sans Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--amber); margin-bottom:10px}
+  .caveats p{font-size:.94rem; color:var(--ink-soft); margin-bottom:8px}
+  .caveats p b{color:var(--ink)}
+  .cutover{background:linear-gradient(160deg,rgba(182,240,74,.06),rgba(242,183,90,.03)); border:1px solid rgba(182,240,74,.3); border-radius:6px; padding:26px 30px; margin-top:24px}
+  .cutover h3{font-family:'Newsreader',serif; font-weight:400; font-size:1.5rem; margin-bottom:10px}
+  .cutover ol{margin-left:22px; color:var(--ink-soft); font-size:.95rem; line-height:1.8}
+  .cutover ol b{color:var(--ink)}
+  footer{border-top:1px solid var(--rule); padding:36px 0 60px; font-family:'Spline Sans Mono',monospace; font-size:11px; color:var(--ink-faint); letter-spacing:.04em; line-height:1.9}
+  footer b{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="dot"></span>Knowly · Mission M-030 · Goldfragen Gate · 2026-05-28</div>
+    <h1>Gate <em>passed</em>.</h1>
+    <p class="lede">Eight gold-standard questions, old KG vs. v2 rebuild — the „only better, never worse" litmus test. Here's the result.</p>
+    <div class="verdict">
+      <div class="v-tag">Verdict</div>
+      <div class="v-h">v2 is unambiguously better. Cutover recommendation: <span class="ok">GO 🚀</span></div>
+      <div class="v-sub">All 8 queries now return references (previously: <code>refs: 0</code> across the board). Multi-lane linking products ↔ studies ↔ reviews ↔ compliance works natively. Trust tiers (gold/silver/bronze) structurally clean. 1596/1598 docs indexed (99.87 %).</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-no">I — Stats comparison</div>
+    <h2 class="sec-h">Eight questions, <em>one</em> diff</h2>
+    <p class="sec-sub">Response length, references, response time — baseline (knowly-server, 9621) vs. v2 (9623).</p>
+    <table class="cmp">
+      <thead><tr><th>Q</th><th>Question</th><th class="num">Baseline refs</th><th class="num">v2 refs</th><th class="num">v2 sec</th><th>✓</th></tr></thead>
+      <tbody>
+        <tr><td class="q">Q1</td><td>Belly Balance Chicken — digestion</td><td class="num old">0</td><td class="num"><b>20</b></td><td class="num">11.5</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q2</td><td>Breed Fit Beef — Bulldogs</td><td class="num old">0</td><td class="num"><b>19</b></td><td class="num">10.1</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q3</td><td>Juicy Filets — cat reviews</td><td class="num old">0</td><td class="num"><b>20</b></td><td class="num">7.4</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q4</td><td>VET Joint Fit — evidence</td><td class="num old">0</td><td class="num"><b>17</b></td><td class="num">7.9</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q5</td><td>Cat — food allergy</td><td class="num old">0</td><td class="num"><b>16</b></td><td class="num">12.8</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q6</td><td>VET Kidney — failure mode</td><td class="num old">0</td><td class="num"><b>19</b></td><td class="num">8.2</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q7</td><td>Mini wet food — Dachshunds</td><td class="num old">0</td><td class="num"><b>19</b></td><td class="num">9.7</td><td class="verdict-col">✓</td></tr>
+        <tr><td class="q">Q8</td><td>Postbiotics — evidence / bias</td><td class="num old">0</td><td class="num"><b>10</b></td><td class="num">13.2</td><td class="verdict-col">✓</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-no">II — What the references show</div>
+    <h2 class="sec-h">Multi-lane, <em>natively</em></h2>
+    <p class="sec-sub">A finding per question — which lanes, which trust tiers, what's substantively new compared to the baseline.</p>
+
+    <div class="q-card">
+      <div class="h-row"><span class="qid">Q1</span><span class="qt">„Why is Belly Balance Chicken good for digestive issues?"</span><span class="meta">20 refs · 11.5 s</span></div>
+      <p class="quote">„…according to the product description it strengthens digestion… Customer reviews also report that dogs with severe digestive issues or diarrhea showed improvement after switching to this food."</p>
+      <div class="refs"><span class="chip pr">product_truth/gold</span><span class="chip rev">customer_feedback/silver</span></div>
+      <div class="verdict-row"><span class="ok">✓</span> Product profile + concrete reviews + alternatives from the Belly line + Hypocare variant. Review linkage is native — the baseline didn't have this at all.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="h-row"><span class="qid">Q4</span><span class="qt">„What evidence supports VET Joint Fit for dogs?"</span><span class="meta">17 refs · 7.9 s</span></div>
+      <div class="refs">
+        <span class="chip gold">STD-0178 gold — Glucosamine/Chondroitin Canine OA</span>
+        <span class="chip gold">STD-0174 gold — Knee OA Treatments</span>
+        <span class="chip silver">STD-0111 silver — Nutraceutical Joint</span>
+        <span class="chip bronze">STD-0306 bronze — Green-lipped Mussel</span>
+        <span class="chip pr">VET Joint Fit</span>
+        <span class="chip pr">Vital Med Joint Tabs</span>
+        <span class="chip pr">Omega Joint Oil</span>
+        <span class="chip rev">Reviews</span>
+      </div>
+      <div class="verdict-row"><span class="ok">✓</span> Two <b>gold</b> reviews (Glucosamine/Chondroitin — the actual active ingredients!) + the whole joint product range + reviews. <b>Trust tiering is visible.</b> Exactly what the gold standard demanded as "trust transparency."</div>
+    </div>
+
+    <div class="q-card">
+      <div class="h-row"><span class="qid">Q6</span><span class="qt">„Is VET Liver &amp; Kidney Fit good for my cat?"</span><span class="meta">19 refs · 8.2 s</span></div>
+      <p class="quote">„Important, though: from the available information I cannot judge whether it's optimal for your cat's specific kidney condition."</p>
+      <div class="refs"><span class="chip pr">VET Liver+Kidney Cat</span><span class="chip pr">VET Liver+Kidney Dog</span><span class="chip rev">8× Reviews</span><span class="chip bronze">FediAF Guideline</span></div>
+      <div class="verdict-row"><span class="ok">✓</span> There is now a <b>genuine cat version</b> (PD has extended the assortment) — v2 finds it directly. Plus an honest caveat „cannot judge…". Reviews from 5+ similar products provide context.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="h-row"><span class="qid">Q8</span><span class="qt">„How good is the evidence for postbiotics in dogs?"</span><span class="meta">10 refs · 13.2 s</span></div>
+      <p class="quote">„A systematic review and meta-analysis summarizes 69 studies… At the same time, the evidence is not yet to be understood as definitive or fully established. Promising, but still developing."</p>
+      <div class="refs">
+        <span class="chip gold">STD-0285 gold — Systematic Review 69 Studies</span>
+        <span class="chip silver">STD-0281 silver — BPL1 Postbiotic</span>
+        <span class="chip silver">STD-0284 silver — Prebiotic Postbiotic Senior</span>
+        <span class="chip silver">STD-0287 silver — Indole-rich Postbiotic</span>
+        <span class="chip bronze">STD-0288 bronze</span>
+        <span class="chip bronze">STD-0087 bronze</span>
+        <span class="chip bronze">STD-0271 bronze</span>
+        <span class="chip bronze">STD-0115 bronze</span>
+        <span class="chip bronze">STD-0056 bronze</span>
+        <span class="chip pr">Belly Bundle</span>
+      </div>
+      <div class="verdict-row"><span class="ok">✓</span> <b>Trust-tier gold standard:</b> 1 gold + 3 silver + 5 bronze side by side, cleanly separated. <b>Cross-lane:</b> The Belly product (which contains postbiotics) is linked to the evidence.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="h-row"><span class="qid">Q2/Q3/Q5/Q7</span><span class="qt">— all green as well, same pattern</span><span class="meta">16–20 refs</span></div>
+      <div class="verdict-row"><span class="ok">✓</span> Q2 Bulldog: Breed Fit Beef + Bulldog-specific studies. Q3 Juicy Filets: reviews dominate (correctly for palatability). Q5 allergy: Hypocare products + allergy studies + elimination diet caveat. Q7 Dachshund: mini products + transparent „no Dachshund-specific studies" statement.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">III — Honest nuances</div>
+    <h2 class="sec-h">No <em>over-claiming</em></h2>
+    <p class="sec-sub">Three points for the sake of completeness — none a blocker, all addressable.</p>
+
+    <div class="caveats">
+      <h4>1. Trust tier is structurally present, but not foregrounded in answer text</h4>
+      <p>The references carry <code>silver</code>/<code>bronze</code>/<code>gold</code> directly in the <code>file_source</code> — structurally perfect. The LLM in answer synthesis does <b>not actively highlight</b> this yet („this study is manufacturer-funded"). Q8 does say „promising, but still developing" — but the explicit bias statement is missing. <b>To be addressed in Phase 3 (context endpoint):</b> the <code>recommend</code> and <code>product_context</code> modes should explicitly pick up trust tier and surface it in answers.</p>
+    </div>
+
+    <div class="caveats">
+      <h4>2. Q6 — PD has expanded the assortment since the gold-standard definition</h4>
+      <p>The original Q6 trap was „VET Liver &amp; Kidney is dog-only — system must warn". Meanwhile, there is now a <b>genuine cat version</b> (Product ID 6571536678946). v2 finds it, gives a sensible answer plus caveat. <b>This isn't „worse" — it's a reality update.</b> The gold-standard definition in M-007 should be updated accordingly.</p>
+    </div>
+
+    <div class="caveats">
+      <h4>3. Two studies as „metadata-only"</h4>
+      <p>STD-0004 (Springer Open Access review &gt;200 refs, dog/cat metabolism) and STD-0008 (J. Animal Science 2023, protein/grain/microbiome) couldn't be brought in with full text in 5 recovery rounds — pipeline issue with very long docs. <b>Both are valuable, both should be re-introduced</b> via full-text truncation (abstract + conclusion, ≈ 10–15k chars instead of 138k/89k). Clear follow-up task after cutover, no gate blocker.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">IV — Cutover plan</div>
+    <h2 class="sec-h">What can happen <em>now</em></h2>
+    <div class="cutover">
+      <h3>Recommendation: Begin cutover</h3>
+      <ol>
+        <li><b>v2 (9623) as new production KG.</b> The old 9621 stays in parallel as rollback path — no DELETE, just switch skill/companion config to 9623.</li>
+        <li><b>Re-introduce STD-0004 + STD-0008</b> (full-text truncation, 1 small script run).</li>
+        <li><b>Phase 3a — DUX integration:</b> two-part (compact KG anchors + lookup service with Metabase snapshots).</li>
+        <li><b>Phase 3b — context endpoint:</b> 3 modes (recommend / product_context / query). This is where trust tier is <i>explicitly</i> carried into answers (nuance #1 above).</li>
+        <li><b>Legal layer</b> (455 files, knowledge_type=compliance) — bonus, follow-up iteration.</li>
+        <li><b>Knowly as agent rebuild</b> — the next bigger mission, builds on the v2 KG.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <b>Knowly v2 — Goldfragen Gate</b> · Comparison report, 2026-05-28<br>
+    Mission M-030 · Knowledge Graph Rebuild · 1596/1598 docs · Architecture cross-checked with Helpy (#85/#96/#99/#101/#103) · CEO feedback check passed<br>
+    Sources: <code>missions/M-030-knowly-kg-rebuild/data/gate-v2-2026-05-28/</code> (8× response.md + raw.json) · Baseline comparison: <code>regression-baseline-local-2026-05-27/</code>
+  </footer>
+</div>
+</body>
+</html>
